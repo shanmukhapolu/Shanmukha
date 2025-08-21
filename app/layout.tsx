@@ -15,7 +15,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Shanmukha Polu | Student Developer",
   description: "Personal portfolio showcasing projects, academics, and achievements",
-    generator: 'v0.dev'
+    generator: 'v0.app'
 }
 
 export default function RootLayout({

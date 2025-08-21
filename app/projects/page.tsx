@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       id: 1,
       title: "CraftQR",
       description: "A free, no-signup-required tool that lets you create customizable QR codes instantly.",
-      image: "/placeholder.svg?height=400&width=600",
+      image: "/images/craftqr-thumbnail.png",
       technologies: ["TypeScript", "CSS", "JavaScript"],
       githubUrl: "https://github.com/shanmukhapolu/CraftQR",
       liveUrl: "https://craft-qr.vercel.app",
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
       title: "AP Euro MCQer",
       description:
         "A free platform providing over 500 AP® European History practice questions with detailed statistics and achievements.",
-      image: "/placeholder.svg?height=400&width=600",
+      image: "/images/ap-euro-thumbnail.png",
       technologies: ["TypeScript", "CSS", "JavaScript"],
       githubUrl: "https://github.com/shanmukhapolu/AP-Euro-MCQer",
       liveUrl: "https://apeuromcqer.vercel.app/",
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
       title: "Industrial Revolution Worker Simulator",
       description:
         "An interactive narrative game set in 1830s Manchester, immersing players in the challenges of early industrial labor.",
-      image: "/placeholder.svg?height=400&width=600",
+      image: "/images/industrial-revolution-thumbnail.png",
       technologies: ["TypeScript", "CSS", "JavaScript"],
       githubUrl: "https://github.com/shanmukhapolu/ind-rev-factory-worker-sim",
       liveUrl: "https://industrial-worker-sim.vercel.app/",
@@ -76,7 +76,7 @@ export default function ProjectsPage() {
       title: "TaskFlux",
       description:
         "A minimalist task manager that allows users to rate tasks by importance, urgency, and enjoyment, then visualizes them in interactive scatterplots to identify patterns and optimize workflow.",
-      image: "/placeholder.svg?height=400&width=600",
+      image: "/images/taskflux-thumbnail.png",
       technologies: ["TypeScript", "CSS", "JavaScript"],
       githubUrl: "https://github.com/shanmukhapolu/taskflux",
       liveUrl: "https://taskflux.vercel.app/",

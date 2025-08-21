@@ -41,24 +41,24 @@ export default function AboutPage() {
 
   const skills = {
     frontend: [
-      { name: "HTML/CSS", level: 90, icon: <Monitor className="h-4 w-4" />, color: "from-orange-500 to-red-500" },
-      { name: "JavaScript", level: 85, icon: <Code className="h-4 w-4" />, color: "from-yellow-500 to-orange-500" },
+      { name: "HTML/CSS", level: 90, icon: <Monitor className="h-4 w-4" />, color: "from-blue-500 to-cyan-500" },
+      { name: "JavaScript", level: 85, icon: <Code className="h-4 w-4" />, color: "from-blue-500 to-cyan-500" },
       { name: "TypeScript", level: 80, icon: <Code className="h-4 w-4" />, color: "from-blue-500 to-cyan-500" },
-      { name: "Tailwind CSS", level: 75, icon: <Palette className="h-4 w-4" />, color: "from-cyan-500 to-blue-500" },
+      { name: "Tailwind CSS", level: 75, icon: <Palette className="h-4 w-4" />, color: "from-blue-500 to-cyan-500" },
     ],
     tools: [
       { name: "Wix", level: 90, icon: <Chrome className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
-      { name: "GitHub", level: 85, icon: <Github className="h-4 w-4" />, color: "from-gray-500 to-gray-700" },
-      { name: "Canva", level: 80, icon: <Palette className="h-4 w-4" />, color: "from-pink-500 to-purple-500" },
-      { name: "VS Code", level: 75, icon: <Code className="h-4 w-4" />, color: "from-blue-500 to-indigo-500" },
-      { name: "Vercel", level: 70, icon: <Database className="h-4 w-4" />, color: "from-black to-gray-600" },
+      { name: "GitHub", level: 85, icon: <Github className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
+      { name: "Canva", level: 80, icon: <Palette className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
+      { name: "VS Code", level: 75, icon: <Code className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
+      { name: "Vercel", level: 70, icon: <Database className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
     ],
     learning: [
-      { name: "React", level: 60, icon: <Layers className="h-4 w-4" />, color: "from-cyan-500 to-blue-500" },
-      { name: "Figma", level: 50, icon: <Figma className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
-      { name: "Next.js", level: 45, icon: <Monitor className="h-4 w-4" />, color: "from-black to-gray-600" },
-      { name: "Firebase", level: 40, icon: <Database className="h-4 w-4" />, color: "from-yellow-500 to-orange-500" },
-      { name: "Python", level: 35, icon: <Code className="h-4 w-4" />, color: "from-green-500 to-blue-500" },
+      { name: "React", level: 60, icon: <Layers className="h-4 w-4" />, color: "from-green-500 to-emerald-500" },
+      { name: "Figma", level: 50, icon: <Figma className="h-4 w-4" />, color: "from-green-500 to-emerald-500" },
+      { name: "Next.js", level: 45, icon: <Monitor className="h-4 w-4" />, color: "from-green-500 to-emerald-500" },
+      { name: "Firebase", level: 40, icon: <Database className="h-4 w-4" />, color: "from-green-500 to-emerald-500" },
+      { name: "Python", level: 35, icon: <Code className="h-4 w-4" />, color: "from-green-500 to-emerald-500" },
     ],
   }
 
@@ -173,7 +173,7 @@ export default function AboutPage() {
   }
 
   const skillCategories = [
-    { id: "frontend", label: "Frontend", icon: <Laptop className="h-4 w-4" />, color: "from-orange-500 to-red-500" },
+    { id: "frontend", label: "Frontend", icon: <Laptop className="h-4 w-4" />, color: "from-blue-500 to-cyan-500" },
     { id: "tools", label: "Tools", icon: <Tool className="h-4 w-4" />, color: "from-purple-500 to-pink-500" },
     {
       id: "learning",
@@ -307,13 +307,13 @@ export default function AboutPage() {
                         <div className={`p-2 rounded-lg bg-gradient-to-r ${skill.color} text-white`}>{skill.icon}</div>
                         <h3 className="font-semibold text-white">{skill.name}</h3>
                       </div>
-                      <span className="text-sm font-bold text-orange-400">{skill.level}%</span>
+                      <span className="text-sm font-bold text-white">{skill.level}%</span>
                     </div>
 
                     {/* Creative Progress Bar */}
                     <div className="relative h-3 bg-slate-800 rounded-full overflow-hidden">
                       <motion.div
-                        className={`h-full bg-gradient-to-r ${skill.color} rounded-full relative`}
+                        className={`h-full bg-gradient-to-r ${skillCategories.find((cat) => cat.id === activeSkillCategory)?.color} rounded-full relative`}
                         initial={{ width: 0 }}
                         animate={{ width: `${skill.level}%` }}
                         transition={{ duration: 1, delay: index * 0.1 }}
