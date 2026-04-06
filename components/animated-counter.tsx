@@ -16,6 +16,7 @@ export default function AnimatedCounter({ from, to, duration = 2, className = ""
   const springValue = useSpring(motionValue, { duration: duration * 1000 })
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [displayValue, setDisplayValue] = useState(from)
+  const isDecimal = !Number.isInteger(to)
 
   useEffect(() => {
     if (isInView) {
@@ -25,14 +26,14 @@ export default function AnimatedCounter({ from, to, duration = 2, className = ""
 
   useEffect(() => {
     const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.round(latest))
+      setDisplayValue(isDecimal ? Math.round(latest * 10) / 10 : Math.round(latest))
     })
     return unsubscribe
-  }, [springValue])
+  }, [springValue, isDecimal])
 
   return (
     <span ref={ref} className={className}>
-      {displayValue}
+      {isDecimal ? displayValue.toFixed(1) : displayValue}
     </span>
   )
 }

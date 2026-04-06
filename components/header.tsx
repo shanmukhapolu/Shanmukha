@@ -71,7 +71,6 @@ export default function Header() {
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                   >
-                    {item.name}
                     {isActive && (
                       <motion.div
                         layoutId="activeNavPill"
