@@ -2,137 +2,98 @@
 
 import { motion } from "framer-motion"
 import AnimatedCounter from "./animated-counter"
-import AnimatedSVGIcon from "./animated-svg-icon"
-import { GraduationCap, Code, Users, Award, Zap, Rocket } from "lucide-react"
+import { GraduationCap, Code, Users, Award } from "lucide-react"
+
+const stats = [
+  {
+    icon: GraduationCap,
+    value: 4.3,
+    suffix: "",
+    label: "Weighted GPA",
+    description: "Because sleep is optional",
+    bg: "bg-indigo-50",
+    iconColor: "text-indigo-500",
+    border: "border-indigo-100",
+  },
+  {
+    icon: Code,
+    value: 6,
+    suffix: "+",
+    label: "Projects Shipped",
+    description: "Each one survived production",
+    bg: "bg-teal-50",
+    iconColor: "text-teal-500",
+    border: "border-teal-100",
+  },
+  {
+    icon: Users,
+    value: 411,
+    suffix: "+",
+    label: "Volunteer Hours",
+    description: "Community > LinkedIn clout",
+    bg: "bg-violet-50",
+    iconColor: "text-violet-500",
+    border: "border-violet-100",
+  },
+  {
+    icon: Award,
+    value: 7,
+    suffix: "+",
+    label: "Awards Earned",
+    description: "Trophies may vary in size",
+    bg: "bg-amber-50",
+    iconColor: "text-amber-500",
+    border: "border-amber-100",
+  },
+]
 
 export default function StatsSection() {
-  const stats = [
-    {
-      icon: <GraduationCap className="h-8 w-8" />,
-      value: 4.3,
-      label: "GPA",
-      suffix: "",
-      gradient: "from-emerald-500 to-teal-500",
-      glow: "glow-emerald",
-    },
-    {
-      icon: <Code className="h-8 w-8" />,
-      value: 6,
-      label: "Projects Built",
-      suffix: "+",
-      gradient: "from-blue-500 to-cyan-500",
-      glow: "glow-blue",
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      value: 411,
-      label: "Volunteer Hours",
-      suffix: "+",
-      gradient: "from-purple-500 to-pink-500",
-      glow: "glow-purple",
-    },
-    {
-      icon: <Award className="h-8 w-8" />,
-      value: 7,
-      label: "Awards Earned",
-      suffix: "+",
-      gradient: "from-amber-500 to-orange-500",
-      glow: "glow-amber",
-    },
-  ]
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const item = {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0 },
-  }
-
   return (
-    <section
-      id="stats-section"
-      className="py-20 px-4 bg-gradient-to-r from-slate-900 via-blue-900/20 to-purple-900/20 relative"
-    >
-      <div className="absolute inset-0 bg-dots opacity-20"></div>
+    <section id="stats-section" className="py-20 px-4 relative">
+      {/* Soft background strip */}
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/40 via-background to-teal-50/30 pointer-events-none" />
+
       <div className="container mx-auto max-w-6xl relative z-10">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+        <motion.p
+          className="text-center text-sm font-semibold uppercase tracking-widest text-muted-foreground/60 mb-10"
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="flex items-center justify-center mb-6">
-            <motion.div
-              className="p-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mr-4"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-            >
-              <Zap className="h-6 w-6 text-white" />
-            </motion.div>
-            <h2 className="text-4xl font-bold font-heading bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              By the Numbers
-            </h2>
-            <motion.div
-              className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 ml-4"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-            >
-              <Rocket className="h-6 w-6 text-white" />
-            </motion.div>
-          </div>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            A snapshot of my academic journey, projects, and community involvement
-          </p>
-        </motion.div>
+          By the Numbers
+        </motion.p>
 
-        <motion.div
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-        >
-          {stats.map((stat, index) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {stats.map((stat, i) => (
             <motion.div
-              key={index}
-              variants={item}
-              className="text-center group"
-              whileHover={{ scale: 1.05, y: -5 }}
-              transition={{ type: "spring", stiffness: 300 }}
+              key={i}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              whileHover={{ y: -4 }}
+              className="group"
             >
-              <div className="relative">
-                <div
-                  className={`w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-r ${stat.gradient} flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg ${stat.glow}`}
-                >
-                  <AnimatedSVGIcon delay={index * 0.1} className="text-white">
-                    {stat.icon}
-                  </AnimatedSVGIcon>
+              <div
+                className={`glass-card rounded-2xl p-6 border ${stat.border} hover:shadow-card-hover transition-all duration-300 h-full flex flex-col gap-3`}
+              >
+                <div className={`w-11 h-11 rounded-xl ${stat.bg} flex items-center justify-center`}>
+                  <stat.icon className={`h-5 w-5 ${stat.iconColor}`} />
                 </div>
-                <div className="text-4xl font-bold mb-2">
-                  <AnimatedCounter
-                    from={0}
-                    to={stat.value}
-                    duration={2}
-                    className={`bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent font-heading`}
-                  />
-                  <span className={`bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
-                    {stat.suffix}
-                  </span>
+
+                <div>
+                  <div className="text-3xl font-bold text-foreground tracking-tight leading-none">
+                    <AnimatedCounter from={0} to={stat.value} duration={2} className="" />
+                    <span>{stat.suffix}</span>
+                  </div>
+                  <p className="text-sm font-semibold text-foreground/80 mt-0.5">{stat.label}</p>
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{stat.description}</p>
                 </div>
-                <p className="text-slate-300 font-medium">{stat.label}</p>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

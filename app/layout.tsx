@@ -1,21 +1,35 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Inter, Poppins } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700"],
+
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-plus-jakarta",
+  weight: ["300", "400", "500", "600", "700", "800"],
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
   title: "Shanmukha Polu | Student Developer",
-  description: "Personal portfolio showcasing projects, academics, and achievements",
-    generator: 'v0.app'
+  description:
+    "Personal portfolio of Shanmukha Polu — high school student, web developer, and builder of things that matter.",
+  generator: "v0.app",
+}
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
+  userScalable: true,
 }
 
 export default function RootLayout({
@@ -26,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${poppins.variable} font-sans min-h-screen flex flex-col bg-slate-900 text-white`}
+        className={`${plusJakarta.variable} ${spaceGrotesk.variable} font-sans min-h-screen flex flex-col bg-background text-foreground`}
       >
         <Header />
         <main className="flex-grow pt-16">{children}</main>
