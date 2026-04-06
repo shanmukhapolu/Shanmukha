@@ -4,33 +4,23 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Zap } from "lucide-react"
+import { Menu, X, Terminal } from "lucide-react"
 import { useMobile } from "@/hooks/use-mobile"
-import { motion, useScroll } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 
 export default function Header() {
   const pathname = usePathname()
   const isMobile = useMobile()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const { scrollY } = useScroll()
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsMenuOpen(false)
   }, [pathname])
 
-  // Add scroll event listener
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true)
-      } else {
-        setIsScrolled(false)
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
+    const handleScroll = () => setIsScrolled(window.scrollY > 12)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -45,127 +35,133 @@ export default function Header() {
 
   return (
     <motion.header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 border-b border-white/10 backdrop-blur-xl ${
-        isScrolled ? "shadow-2xl shadow-purple-500/10" : ""
+      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+        isScrolled
+          ? "glass border-b border-white/70 shadow-soft"
+          : "bg-background/80 backdrop-blur-sm border-b border-transparent"
       }`}
-      style={{
-        backgroundColor: `rgba(15, 23, 42, 0.98)`,
-      }}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
     >
       <div className="container mx-auto max-w-6xl px-4">
         <div className="flex h-16 items-center justify-between">
-          <motion.div
-            className="flex items-center"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Link href="/" className="flex items-center space-x-2 group">
-              <motion.div
-                className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 shadow-lg"
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <Zap className="h-5 w-5 text-white" />
-              </motion.div>
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent font-heading">
-                Shanmukha Polu
-              </span>
-            </Link>
-          </motion.div>
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group" aria-label="Shanmukha Polu — home">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-primary/10 border border-primary/20 group-hover:bg-primary/20 transition-colors duration-200">
+              <Terminal className="h-4 w-4 text-primary" />
+            </div>
+            <span className="text-[15px] font-semibold text-foreground/90 tracking-tight">
+              Shanmukha<span className="text-primary">.</span>
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           {!isMobile && (
-            <motion.nav
-              className="flex items-center space-x-1"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              {navItems.map((item, index) => (
-                <motion.div
-                  key={item.path}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                >
+            <nav className="flex items-center gap-1" aria-label="Main navigation">
+              {navItems.map((item) => {
+                const isActive = pathname === item.path
+                return (
                   <Link
+                    key={item.path}
                     href={item.path}
-                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 group ${
-                      pathname === item.path ? "text-white" : "text-slate-300 hover:text-white"
+                    className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                      isActive
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                   >
-                    <span className="relative z-10">{item.name}</span>
-                    {pathname === item.path ? (
+                    {item.name}
+                    {isActive && (
                       <motion.div
-                        className="absolute inset-0 z-0 rounded-md bg-purple-500/20 backdrop-blur-sm"
-                        layoutId="activeNav"
-                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        layoutId="activeNavPill"
+                        className="absolute inset-0 rounded-lg bg-primary/10 border border-primary/20"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
-                    ) : (
-                      <motion.div className="absolute inset-0 z-0 rounded-md bg-purple-500/10 backdrop-blur-sm group-hover:bg-purple-500/20 transition-colors duration-300" />
                     )}
+                    <span className="relative z-10">{item.name}</span>
                   </Link>
-                </motion.div>
-              ))}
-            </motion.nav>
+                )
+              })}
+            </nav>
           )}
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu button */}
           {isMobile && (
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-              className="text-slate-300 hover:text-white hover:bg-white/10"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              className="text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-lg w-9 h-9"
             >
-              <motion.div animate={{ rotate: isMenuOpen ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </motion.div>
+              <AnimatePresence mode="wait" initial={false}>
+                {isMenuOpen ? (
+                  <motion.div
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <X className="h-5 w-5" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <Menu className="h-5 w-5" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </Button>
           )}
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      {isMobile && (
-        <motion.div
-          className={`fixed inset-x-0 top-16 z-50 bg-slate-900/95 backdrop-blur-xl border-b border-white/10 ${
-            isMenuOpen ? "block" : "hidden"
-          }`}
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: isMenuOpen ? 1 : 0, y: isMenuOpen ? 0 : -10 }}
-          transition={{ duration: 0.3 }}
-        >
-          <nav className="container mx-auto max-w-6xl px-4 py-6 flex flex-col space-y-2">
-            {navItems.map((item, index) => (
-              <motion.div
-                key={item.path}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.3 }}
-              >
-                <Link
-                  href={item.path}
-                  className={`relative block px-4 py-3 text-lg font-medium transition-all duration-300 ${
-                    pathname === item.path ? "text-white" : "text-slate-300 hover:text-white"
-                  }`}
-                >
-                  <span className="relative z-10">{item.name}</span>
-                  {pathname === item.path && (
-                    <motion.div
-                      className="absolute inset-0 z-0 rounded-md bg-purple-500/20 backdrop-blur-sm"
-                      layoutId="mobileActiveNav"
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    />
-                  )}
-                </Link>
-              </motion.div>
-            ))}
-          </nav>
-        </motion.div>
-      )}
+      {/* Mobile dropdown */}
+      <AnimatePresence>
+        {isMobile && isMenuOpen && (
+          <motion.div
+            key="mobile-nav"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="overflow-hidden glass border-t border-white/60"
+          >
+            <nav className="container mx-auto max-w-6xl px-4 py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+              {navItems.map((item, index) => {
+                const isActive = pathname === item.path
+                return (
+                  <motion.div
+                    key={item.path}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05, duration: 0.22 }}
+                  >
+                    <Link
+                      href={item.path}
+                      className={`block px-4 py-2.5 rounded-xl text-[15px] font-medium transition-all duration-200 ${
+                        isActive
+                          ? "text-primary bg-primary/10 border border-primary/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      }`}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                )
+              })}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   )
 }
