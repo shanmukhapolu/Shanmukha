@@ -4,8 +4,6 @@ import type React from "react"
 import { useState, useRef } from "react"
 import { motion } from "framer-motion"
 import { Github, Linkedin, Mail, Instagram, Copy, Check, Send, MessageCircle, Globe, Sparkles } from "lucide-react"
-import { useToast } from "@/hooks/use-toast"
-
 /* ─── data ──────────────────────────────────────────────────────────────── */
 const contactMethods = [
   { icon: Mail, title: "Email", value: "shanmukha.polu@gmail.com", description: "Fastest response, probably", color: "indigo" },
@@ -60,9 +58,9 @@ function Field({
 
 /* ─── page ──────────────────────────────────────────────────────────────── */
 export default function ContactPage() {
-  const { toast } = useToast()
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -73,15 +71,15 @@ export default function ContactPage() {
     e.preventDefault()
     setIsSubmitting(true)
     await new Promise((r) => setTimeout(r, 1500))
-    toast({ title: "Message sent!", description: "Thanks for reaching out. I'll get back to you soon." })
     setFormData({ name: "", email: "", subject: "", message: "" })
     setIsSubmitting(false)
+    setSubmitted(true)
+    setTimeout(() => setSubmitted(false), 4000)
   }
 
   const copyEmail = () => {
     navigator.clipboard.writeText("shanmukha.polu@gmail.com")
     setCopied(true)
-    toast({ title: "Copied!", description: "Email address copied to clipboard." })
     setTimeout(() => setCopied(false), 2000)
   }
 
@@ -186,6 +184,18 @@ export default function ContactPage() {
                       </span>
                     )}
                   </button>
+
+                  {submitted && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium"
+                    >
+                      <Check className="h-4 w-4 flex-shrink-0" />
+                      Message sent! I&apos;ll get back to you soon.
+                    </motion.div>
+                  )}
                 </form>
               </div>
             </motion.div>

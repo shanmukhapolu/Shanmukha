@@ -4,7 +4,7 @@ import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { Toaster } from "@/components/ui/toaster"
+
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -45,7 +45,6 @@ export default function RootLayout({
         <Header />
         <main className="flex-grow pt-16">{children}</main>
         <Footer />
-        <Toaster />
       </body>
     </html>
   )
