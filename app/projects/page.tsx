@@ -9,7 +9,7 @@ import ProjectCard from "@/components/project-card"
 const projects = [
   {
     id: 1, title: "CraftQR",
-    description: "A free, no-signup tool for creating customizable QR codes instantly. Because life&apos;s too short for barriers.",
+    description: "A free, no-signup tool for generating customizable QR codes instantly without friction.",
     image: "/images/craftqr-thumbnail.png",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/CraftQR",
@@ -18,7 +18,7 @@ const projects = [
   },
   {
     id: 2, title: "NeuroLearn Blog",
-    description: "A neuroscience-inspired blog offering evidence-based study strategies. Science-backed procrastination avoidance.",
+    description: "A neuroscience-inspired blog offering evidence-based study strategies.",
     image: "/placeholder.svg?height=400&width=600",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/NeuroLearn",
@@ -27,7 +27,7 @@ const projects = [
   },
   {
     id: 3, title: "AP Euro MCQer",
-    description: "500+ AP® European History practice questions with detailed analytics. Suffering, but make it educational.",
+    description: "A practice platform for AP European History with structured questions and performance tracking.",
     image: "/images/ap-euro-thumbnail.png",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/AP-Euro-MCQer",
@@ -36,7 +36,7 @@ const projects = [
   },
   {
     id: 4, title: "Industrial Revolution Worker Simulator",
-    description: "An interactive narrative game set in 1830s Manchester — feel the joy of 16-hour factory shifts firsthand.",
+    description: "An interactive narrative experience set in 1830s industrial Manchester exploring historical working conditions.",
     image: "/images/industrial-revolution-thumbnail.png",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/ind-rev-factory-worker-sim",
@@ -45,7 +45,7 @@ const projects = [
   },
   {
     id: 5, title: "StudySpark",
-    description: "A study management app with flashcards, Pomodoro timer, and analytics. Built so I would actually study.",
+    description: "A study management app with flashcards, Pomodoro timer, and analytics.",
     image: "/placeholder.svg?height=400&width=600",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/studyspark",
@@ -54,7 +54,7 @@ const projects = [
   },
   {
     id: 6, title: "TaskFlux",
-    description: "Rate tasks by importance, urgency & enjoyment. Visualize them in scatterplots. Procrastinate more efficiently.",
+    description: "A task manager that helps prioritize work using structured visualization.",
     image: "/images/taskflux-thumbnail.png",
     technologies: ["TypeScript", "CSS", "JavaScript"],
     githubUrl: "https://github.com/shanmukhapolu/taskflux",
@@ -105,8 +105,7 @@ export default function ProjectsPage() {
             </span>
             <h1 className="text-5xl font-bold text-foreground mb-4 tracking-tight">Projects</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A collection of frontend projects — from educational tools to creative experiments.
-              Each one has a bug I&apos;m aware of and actively ignoring.
+              A collection of projects ranging from educational tools to experiments and utility apps. Some are useful, some are just ideas I wanted to see working.
             </p>
           </motion.div>
 

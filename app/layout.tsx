@@ -19,10 +19,9 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: "Shanmukha Polu | Student Developer",
+  title: "Shanmukha Polu | Developer & Student Builder",
   description:
-    "Personal portfolio of Shanmukha Polu — high school student, web developer, and builder of things that matter.",
-  generator: "v0.app",
+    "A hub for the systems I build, the ideas I explore, and the work I do to better understand learning, thinking, and real world impact.",
 }
 
 export const viewport: Viewport = {

@@ -6,9 +6,9 @@ import { motion } from "framer-motion"
 import { Github, Linkedin, Mail, Instagram, Copy, Check, Send, MessageCircle, Globe, Sparkles } from "lucide-react"
 /* ─── data ──────────────────────────────────────────────────────────────── */
 const contactMethods = [
-  { icon: Mail, title: "Email", value: "shanmukha.polu@gmail.com", description: "Fastest response, probably", color: "indigo" },
-  { icon: Globe, title: "Location", value: "Carmel, Indiana", description: "GMT-5, open to remote", color: "teal" },
-  { icon: MessageCircle, title: "Response Time", value: "24–48 hrs", description: "Unless it's finals week", color: "violet" },
+  { icon: Mail, title: "Email", value: "shanmukha.polu@gmail.com", description: "Preferred way to reach me", color: "indigo" },
+  { icon: Globe, title: "Location", value: "Carmel, Indiana", description: "Open to remote conversations", color: "teal" },
+  { icon: MessageCircle, title: "Response Time", value: "24–48 hrs", description: "", color: "violet" },
 ]
 
 const socialLinks = [
@@ -104,8 +104,7 @@ export default function ContactPage() {
             </span>
             <h1 className="text-5xl font-bold text-foreground mb-4 tracking-tight">Get In Touch</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Have a question, a project idea, or just want to say hi? My inbox is open —
-              and I actually read my emails (revolutionary, I know).
+              Have a question, an idea, or just want to reach out? Feel free.
             </p>
           </motion.div>
 
@@ -266,8 +265,7 @@ export default function ContactPage() {
                   <MessageCircle className="h-8 w-8 mb-3 text-white/80" />
                   <h3 className="font-bold text-lg mb-2">Let&apos;s Build Something!</h3>
                   <p className="text-sm text-white/80 leading-relaxed">
-                    Whether it&apos;s a cool project, a collaboration, or just a chat about tech — I&apos;m always up for it.
-                  </p>
+                    If you’re working on something interesting or just want to connect, I’m always open to it.</p>
                   <div className="mt-4 flex items-center gap-2 text-xs text-white/60">
                     <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     Usually replies within 24 hours

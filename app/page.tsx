@@ -166,8 +166,7 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                Passionate high school student building web apps that solve real problems. 
-                Currently in Carmel, Indiana — occasionally venturing into the wild (library counts).
+                I'm a high school student exploring how technology, learning, and real world experience connect. I build tools, study systems, and take on projects that help people think more clearly and solve meaningful problems.
               </motion.p>
 
               {/* CTAs */}
@@ -308,8 +307,8 @@ export default function Home() {
             </h2>
 
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              I&apos;m a student developer with a thing for clean code and real-world impact. 
-              When I&apos;m not debugging (usually midnight), I&apos;m reading, playing tennis, 
+              I’m a student developer who turns ideas into projects focused on real-world impact.
+              When I’m not coding or studying, I'm reading, playing tennis, 
               or discovering new rabbit holes on the internet.
             </p>
 
@@ -348,7 +347,7 @@ export default function Home() {
               Recent Projects
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">
-              A selection of things I&apos;ve built — each one taught me something new (often the hard way).
+              A selection of projects where ideas turned into working systems. Each one started as a small problem and ended as something I could actually build.
             </p>
           </motion.div>
 

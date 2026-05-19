@@ -64,7 +64,8 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Student developer building things that are useful, occasionally beautiful, and rarely buggy. Based in Carmel, Indiana.
+              Building, learning, and iterating.<br>
+              Student developer based in Carmel, Indiana.
             </p>
 
             {/* Social links */}
@@ -130,10 +131,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground/60">
-            &copy; {currentYear} Shanmukha Polu. Built with Next.js & a lot of caffeine.
+            &copy; {currentYear} Shanmukha Polu. Built with Next.js
           </p>
           <p className="text-xs text-muted-foreground/50">
-            No AIs were harmed in the making of this portfolio.
+            Built through iteration, curiosity, and a lot of late nights.
           </p>
         </div>
       </div>

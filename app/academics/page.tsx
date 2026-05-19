@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import {
   BookOpen, Calculator, Globe, Beaker, GraduationCap, BarChart, BookMarked,
-  Layers, AlertCircle, FileText, Music, Award, ChevronRight, Brain,
+  Layers, AlertCircle, FileText, Music, Heart, Award, ChevronRight, Brain,
   TrendingUp, Target, Trophy, Medal,
 } from "lucide-react"
 import { Radar } from "react-chartjs-2"
@@ -19,7 +19,7 @@ ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, 
 const courses: Record<string, { name: string; icon: React.ElementType }[]> = {
   "9th": [
     { name: "AP World History", icon: Globe },
-    { name: "Honors Bio", icon: Beaker },
+    { name: "Honors Biology", icon: Beaker },
     { name: "Honors Algebra 2", icon: Calculator },
     { name: "Honors English 9", icon: BookOpen },
     { name: "PLTW Principles of Biomedical Sciences", icon: Beaker },
@@ -41,11 +41,19 @@ const courses: Record<string, { name: string; icon: React.ElementType }[]> = {
     { name: "AP Chem", icon: Beaker },
     { name: "AP Bio", icon: Beaker },
     { name: "IB US History", icon: Globe },
-    { name: "AP Gov", icon: Globe },
+    { name: "AP Macro", icon: Globe },
     { name: "IB Theory of Knowledge", icon: BookOpen },
     { name: "PLTW Medical Interventions", icon: Beaker },
   ],
-  "12th": [],
+  "12th": [
+    { name: "AP English Language", icon: BookOpen },
+    { name: "AP Statistics", icon: Calculator },
+    { name: "AP Physics C", icon: Beaker },
+    { name: "Health", icon: Heart },
+    { name: "AP Government", icon: Globe },
+    { name: "IB Theory of Knowledge", icon: Brain },
+    { name: "PLTW Biomedical Innovations", icon: Beaker },
+  ],
 }
 
 const gradeLabels: Record<string, string> = {
@@ -56,9 +64,9 @@ const gradeLabels: Record<string, string> = {
 }
 
 const academicStats = [
-  { title: "GPA (Weighted)", value: "4.3", icon: GraduationCap, bg: "bg-emerald-50", iconColor: "text-emerald-500", border: "border-emerald-100", description: "Cumulative weighted GPA" },
-  { title: "AP Exams", value: "5", icon: BookMarked, bg: "bg-indigo-50", iconColor: "text-indigo-500", border: "border-indigo-100", description: "Taken & survived" },
-  { title: "Avg. AP Score", value: "4.0", icon: BarChart, bg: "bg-violet-50", iconColor: "text-violet-500", border: "border-violet-100", description: "Out of 5 — not bad" },
+  { title: "GPA (Weighted)", value: "4.5", icon: GraduationCap, bg: "bg-emerald-50", iconColor: "text-emerald-500", border: "border-emerald-100", description: "Cumulative weighted GPA" },
+  { title: "AP Exams", value: "10", icon: BookMarked, bg: "bg-indigo-50", iconColor: "text-indigo-500", border: "border-indigo-100", description: "Taken & survived" },
+  { title: "Avg. AP Score", value: "4.4", icon: BarChart, bg: "bg-violet-50", iconColor: "text-violet-500", border: "border-violet-100", description: "Out of 5 — not bad" },
   { title: "Honors Classes", value: "4", icon: Layers, bg: "bg-teal-50", iconColor: "text-teal-500", border: "border-teal-100", description: "Honors-level courses" },
   { title: "PSAT (Freshman)", value: "1300", icon: FileText, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100", description: "Out of 1440" },
   { title: "PSAT (Sophomore)", value: "1440", icon: FileText, bg: "bg-cyan-50", iconColor: "text-cyan-500", border: "border-cyan-100", description: "Out of 1520" },
@@ -66,6 +74,10 @@ const academicStats = [
 
 const certifications = [
   { name: "AP World History", type: "College Board", score: "4", date: "2024", icon: Award, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100" },
+  { name: "AP Seminar", type: "College Board", score: "5", date: "2025", icon: Award, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100" },
+  { name: "AP Precalculus", type: "College Board", score: "5", date: "2025", icon: Award, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100" },
+  { name: "AP European History", type: "College Board", score: "4", date: "2025", icon: Award, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100" },
+  { name: "AP Physics 1", type: "College Board", score: "4", date: "2025", icon: Award, bg: "bg-blue-50", iconColor: "text-blue-500", border: "border-blue-100" },
   { name: "Web Dev Certification", type: "freeCodeCamp", score: "Completed", date: "2025", icon: Trophy, bg: "bg-emerald-50", iconColor: "text-emerald-500", border: "border-emerald-100" },
   { name: "Pravesha Exam", type: "Samskrita Bharati", score: "Pass", date: "2022", icon: Medal, bg: "bg-amber-50", iconColor: "text-amber-500", border: "border-amber-100" },
 ]
@@ -161,8 +173,7 @@ export default function AcademicsPage() {
             </span>
             <h1 className="text-5xl font-bold text-foreground mb-4 tracking-tight">Academics</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              An overview of my academic journey, coursework, assessments, and intellectual passions. 
-              Spoiler: it involves a lot of AP classes.
+              A snapshot of coursework, performance, and academic focus across high school.
             </p>
           </motion.div>
 

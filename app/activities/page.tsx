@@ -9,11 +9,11 @@ import {
 
 /* ─── types & data ─────────────────────────────────────────────────────── */
 const activityStats = [
-  { title: "Volunteer Hours", value: "411+", icon: Clock, bg: "bg-indigo-50", iconColor: "text-indigo-500", border: "border-indigo-100", description: "Not a typo. Yes, really." },
+  { title: "Volunteer Hours", value: "500+", icon: Clock, bg: "bg-indigo-50", iconColor: "text-indigo-500", border: "border-indigo-100", description: "Not a typo. Yes, really." },
   { title: "Clubs & Activities", value: "6", icon: Users, bg: "bg-teal-50", iconColor: "text-teal-500", border: "border-teal-100", description: "Active memberships" },
-  { title: "Years in Student Gov", value: "5", icon: Building, bg: "bg-violet-50", iconColor: "text-violet-500", border: "border-violet-100", description: "Leadership since freshman year" },
+  { title: "Years in Student Gov", value: "7", icon: Building, bg: "bg-violet-50", iconColor: "text-violet-500", border: "border-violet-100", description: "Leadership since 5th grade" },
   { title: "Leadership Positions", value: "4", icon: Briefcase, bg: "bg-amber-50", iconColor: "text-amber-500", border: "border-amber-100", description: "Officer roles held" },
-  { title: "Scholar Athlete Awards", value: "4", icon: Trophy, bg: "bg-rose-50", iconColor: "text-rose-500", border: "border-rose-100", description: "Academic excellence" },
+  { title: "Scholar Athlete Awards", value: "5", icon: Trophy, bg: "bg-rose-50", iconColor: "text-rose-500", border: "border-rose-100", description: "Athletic excellence" },
   { title: "PVSA Awards", value: "3", icon: Medal, bg: "bg-emerald-50", iconColor: "text-emerald-500", border: "border-emerald-100", description: "Presidential recognition" },
 ]
 
@@ -316,8 +316,7 @@ export default function ActivitiesPage() {
             </span>
             <h1 className="text-5xl font-bold text-foreground mb-4 tracking-tight">Activities</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Clubs, leadership, volunteering, awards, and initiatives. Apparently sleeping is overrated when there&apos;s this much to do.
-            </p>
+            Clubs, leadership, volunteering, and initiatives that I’ve been consistently involved in throughout high school.</p>
           </motion.div>
 
           {/* Stats */}

@@ -7,15 +7,19 @@ import {
   Code,
   Lightbulb,
   Heart,
+  CalendarDays,
   BookOpen,
   Music,
   Mountain,
   Globe,
   Puzzle,
+  Radical,
   Layers,
   Palette,
   Database,
   Monitor,
+  Star,
+  X,
   Github,
   Chrome,
 } from "lucide-react"
@@ -72,35 +76,36 @@ const colorMap: Record<string, { track: string; fill: string; tab: string; tabTe
 
 const personalityTraits = [
   {
-    icon: Lightbulb,
-    title: "Curious Learner",
-    description: "If there's a new technology, I've probably opened 14 tabs about it already.",
+    icon: Star,
+    title: "Perfectionist",
+    description: "I tend to refine things until they feel complete, even if it takes more iterations than planned.",
     bg: "bg-amber-50", iconColor: "text-amber-500", border: "border-amber-100",
   },
   {
-    icon: Heart,
-    title: "Passionate Creator",
-    description: "Deeply invested in building things that are both meaningful and functional.",
+    icon: X,
+    title: "Failure Driven",
+    description: "I usually learn more from what doesn’t work than what does, and keep adjusting until it improves.",
     bg: "bg-rose-50", iconColor: "text-rose-500", border: "border-rose-100",
   },
   {
-    icon: Code,
-    title: "Problem Solver",
-    description: "I enjoy turning complex challenges into elegant (or at least working) solutions.",
+    icon: Lightbulb,
+    title: "Impact Focused",
+    description: "I care about building things that end up being useful in practice, not just interesting in theory.",
     bg: "bg-indigo-50", iconColor: "text-indigo-500", border: "border-indigo-100",
   },
   {
-    icon: BookOpen,
-    title: "Growth-Minded",
-    description: "Failures are just debugging sessions with a dramatic soundtrack.",
+    icon: CalendarDays,
+    title: "Long-Term Mindset",
+    description: "I stick with ideas and projects over time, especially when they’re worth improving or finishing properly.",
     bg: "bg-teal-50", iconColor: "text-teal-500", border: "border-teal-100",
   },
 ]
 
 const hobbies = [
-  { icon: Mountain, name: "Tennis", description: "Playing tennis to stay active and win arguments about who serves first." },
-  { icon: Heart, name: "Volunteering", description: "411+ hours and counting — community service is my cardio." },
-  { icon: BookOpen, name: "Reading", description: "Books, articles, documentation — if it has words, I've probably read it." },
+  { icon: Mountain, name: "Tennis", description: "A simple way to stay active, take a break from school, and touch grass." },
+  { icon: BookOpen, name: "Reading", description: "Mostly books I pick up to get a better SAT score and take a break from screens." },
+  { icon: Heart, name: "Internet Rabbit Holes", description: "I’ll start with one question and somehow end up learning something completely unrelated but interesting." },
+
 ]
 
 const books = [
@@ -111,10 +116,10 @@ const books = [
 ]
 
 const funFacts = [
-  { icon: Globe, fact: "I can speak four languages (none of them JavaScript, thankfully).", color: "indigo" },
-  { icon: Code, fact: "I can recite 30 digits of π. Numbers hit different when you love math.", color: "violet" },
-  { icon: Puzzle, fact: "Rubik's cube solved in under a minute — chaos management at its finest.", color: "teal" },
-  { icon: Music, fact: "Played the violin for 4 years. Yes, I survived.", color: "amber" },
+  { icon: Globe, fact: "I can speak four languages.", color: "indigo" },
+  { icon: Radical, fact: "I can recite 30 digits of π.", color: "violet" },
+  { icon: Puzzle, fact: "I can solve a Rubik's cube in under a minute.", color: "teal" },
+  { icon: Music, fact: "I played  the violin for 4 years.", color: "amber" },
 ]
 
 const factColorMap: Record<string, { bg: string; border: string; icon: string }> = {
@@ -170,8 +175,7 @@ export default function AboutPage() {
             </span>
             <h1 className="text-5xl font-bold text-foreground mb-5 tracking-tight">About Me</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A student developer with a passion for meaningful tech, an obsession with learning, 
-              and an inexplicable ability to be both extremely productive and completely distracted simultaneously.
+              A student developer who builds things, learns new ideas, and turns random thoughts into projects when something feels worth trying.
             </p>
           </motion.div>
 
