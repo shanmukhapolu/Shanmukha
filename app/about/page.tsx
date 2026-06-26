@@ -84,7 +84,7 @@ const personalityTraits = [
   {
     icon: X,
     title: "Failure Driven",
-    description: "I usually learn more from what doesn’t work than what does, and keep adjusting until it improves.",
+    description: "I usually learn more from what doesn't work than what does, and keep adjusting until it improves.",
     bg: "bg-rose-50", iconColor: "text-rose-500", border: "border-rose-100",
   },
   {
@@ -96,7 +96,7 @@ const personalityTraits = [
   {
     icon: CalendarDays,
     title: "Long-Term Mindset",
-    description: "I stick with ideas and projects over time, especially when they’re worth improving or finishing properly.",
+    description: "I stick with ideas and projects over time, especially when the're worth improving or finishing properly.",
     bg: "bg-teal-50", iconColor: "text-teal-500", border: "border-teal-100",
   },
 ]
