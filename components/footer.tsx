@@ -64,7 +64,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Building, learning, and iterating.<br>
+              Building, learning, and iterating.<br/>
               Student developer based in Carmel, Indiana.
             </p>
 
