@@ -101,17 +101,6 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center gap-14">
             {/* Left: Text */}
             <div className="flex-1 space-y-7">
-              {/* Chip */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/8 border border-primary/20 text-primary text-sm font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
-                  Open to collaborations
-                </span>
-              </motion.div>
 
               {/* Heading */}
               <motion.div
@@ -142,17 +131,15 @@ export default function Home() {
               >
                 <TypeAnimation
                   sequence={[
-                    "High School Student",
-                    2000,
-                    "Web Developer",
-                    2000,
-                    "Problem Solver",
-                    2000,
-                    "Lifelong Learner",
-                    2000,
-                    "Science Enthusiast",
-                    2000,
-                  ]}
+                    "Building software that people actually use.",
+                      2000,
+                    "Interested in AI, medicine, and education.",
+                      2000,
+                    "Turning ideas into polished products.",
+                      2000,
+                    "Always learning. Always shipping.",
+                      2000,
+                    ]}
                   wrapper="span"
                   speed={50}
                   repeat={Infinity}
