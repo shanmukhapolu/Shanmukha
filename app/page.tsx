@@ -218,7 +218,7 @@ export default function Home() {
                 {/* Avatar circle */}
                 <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white shadow-glass-lg glass-card">
                   <Image
-                    src="/placeholder-user.jpg"
+                    src="https://i.postimg.cc/8PT8zrQ2/shanmukha.png"
                     alt="Shanmukha Polu"
                     fill
                     className="object-cover"
